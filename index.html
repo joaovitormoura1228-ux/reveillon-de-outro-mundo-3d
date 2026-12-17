@@ -219,7 +219,7 @@ footer{padding:28px 16px 34px}
 .ba .lb{position:absolute;top:16px;font-size:10px;letter-spacing:.3em;text-transform:uppercase;padding:8px 14px;border-radius:30px;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.15);color:#fff}
 .ba .lb.l{left:16px}.ba .lb.r{right:16px;border-color:rgba(209,15,20,.6)}
 @media(max-width:760px){.exb{grid-template-columns:1fr;gap:30px;text-align:center}.exb .tx .eb2{justify-content:center}.exb .dc{justify-content:center}}
-.ind{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}
+.ind{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;max-width:900px;margin:0 auto}
 .ind img{aspect-ratio:9/16}
 .barra .in>span,.barra .c{white-space:nowrap}
 @media(max-width:480px){.ind{grid-template-columns:repeat(4,minmax(0,1fr))}.barra .in{font-size:9.5px;letter-spacing:.06em;gap:6px}.barra img{height:22px}}
@@ -240,14 +240,12 @@ footer{padding:28px 16px 34px}
   <div class="orn pq"><i></i><b></b><i></i></div>
   <p class="by">Render realizado por JV Arts</p>
 </header>
-<div class="moldura"><span class="cn tl"></span><span class="cn tr"></span><span class="cn bl"></span><span class="cn br"></span><div class="hero"><img src="img/I01.jpg" alt="Réveillon de Outro Mundo" width="1125" height="2000"></div><p class="cap">Imagem em destaque <em>•</em> Réveillon de Outro Mundo</p></div>
-<p class="guia">Aqui estão as <em>20 imagens</em> do projeto 3D para a sua aprovação. Revise com calma, uma por uma. Se estiver tudo certo numa imagem, marque o quadradinho <em>Imagem sem alteração</em> logo abaixo dela.</p>
-<div class="tit"><b class="d"></b>Como vai funcionar<b class="d"></b></div>
+<div class="tit"><b class="d"></b>O Projeto 3D<b class="d"></b></div>
 <section class="exb">
   <div class="tx">
-    <span class="eb2">Exemplo · Projeto Mixed</span>
+    <span class="eb2">Como funciona · Exemplo Mixed</span>
     <h3>Do <b>3D</b> ao <b>realista</b></h3>
-    <p>Primeiro você aprova as imagens do projeto 3D logo abaixo. Depois da aprovação, cada imagem ganha realismo: público, iluminação, materiais e efeitos, mantendo a mesma estrutura e o mesmo ângulo de câmera.</p>
+    <p>O projeto 3D mostra a estrutura do evento com as medidas reais: palco, tendas, bares, entradas e cenografia. Nesta etapa você revisa e aprova cada imagem.</p><p>Depois da aprovação, as imagens ganham <b style="color:#fff;font-weight:500">realismo</b>: público, iluminação, LED, materiais e efeitos, mantendo exatamente a mesma estrutura e o mesmo ângulo de câmera. Veja ao lado um exemplo de outro projeto nosso.</p>
     <span class="dc"><i></i>Arraste a barra para comparar</span>
   </div>
   <div class="ba" id="ba">
@@ -258,6 +256,9 @@ footer{padding:28px 16px 34px}
     <span class="lb l">3D</span><span class="lb r">Realista</span>
   </div>
 </section>
+<div class="tit"><b class="d"></b>As 20 imagens do evento<b class="d"></b></div>
+<nav class="ind" id="ind" aria-label="Índice das imagens"></nav>
+<p class="dica">Toque numa miniatura para ir direto à imagem. Vermelho = tem correção. Verde = aprovada sem alteração.</p>
 <div class="tit"><b class="d"></b>Como revisar<b class="d"></b></div>
 <ol class="passos">
 <li><span>01</span><h3>Veja cada imagem</h3><p>Role a página ou toque numa miniatura da visão geral. Toque na foto para ampliar.</p></li>
@@ -265,10 +266,8 @@ footer{padding:28px 16px 34px}
 <li><span>03</span><h3>Aprove ou escreva a correção</h3><p>Imagem certa? Marque o quadradinho <b>Imagem sem alteração</b>. Se precisar mudar algo, explique no campo logo abaixo. Tudo fica guardado neste aparelho, mesmo se fechar a página.</p></li>
 <li><span>04</span><h3>Envie para a JV Arts</h3><p>No final da página, coloque seu nome, toque em <b>Enviar por e-mail</b> e depois em <b>Mandar o PDF no WhatsApp</b>. Vai um PDF com as imagens marcadas e os textos.</p></li>
 </ol>
-<div class="tit"><b class="d"></b>Visão geral<b class="d"></b></div>
-<nav class="ind" id="ind" aria-label="Índice das imagens"></nav>
-<p class="dica">Toque numa miniatura para ir direto à imagem. Vermelho = tem correção. Verde = aprovada sem alteração.</p>
-<div class="tit"><b class="d"></b>Imagens para aprovação<b class="d"></b></div>
+<p class="guia">Aqui estão as <em>20 imagens</em> do projeto 3D para a sua aprovação. Revise com calma, uma por uma. Se estiver tudo certo numa imagem, marque o quadradinho <em>Imagem sem alteração</em> logo abaixo dela.</p>
+<div class="tit"><b class="d"></b>Imagem por imagem<b class="d"></b></div>
 <main id="lista"></main>
 <section class="fim" id="fimx">
   <h2>Terminou de revisar?</h2>
@@ -335,7 +334,7 @@ function resumo(){
   return cab+'\nCorreções:\n\n'+c.join('\n\n')+rod;
 }
 function atualizaWa(){}
-const barra=document.getElementById('barra'),prog=document.getElementById('prog'),bAt=document.getElementById('bAt'),hero=document.querySelector('.hero');
+const barra=document.getElementById('barra'),prog=document.getElementById('prog'),bAt=document.getElementById('bAt'),hero=document.querySelector('.capa3');
 function rola(){const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;prog.style.width=(h>0?y/h*100:0)+'%';barra.classList.toggle('on',hero.getBoundingClientRect().bottom<0)}
 addEventListener('scroll',rola,{passive:true});rola();
 if('IntersectionObserver' in window){
