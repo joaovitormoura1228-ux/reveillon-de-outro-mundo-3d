@@ -427,10 +427,10 @@ async function gerarPDF(){
     const txtH=Math.min(linhas.length,6)*15+40;
     const maxH=PH-90-txtH-26,iw0=PW-72;const ra=RAT[id];let iw=iw0,ih=iw/ra;if(ih>maxH){ih=maxH;iw=ih*ra}
     const ix=(PW-iw)/2,iy=88;doc.addImage(dataUrl,'JPEG',ix,iy,iw,ih);doc.setDrawColor(90,90,90);doc.setLineWidth(.6);doc.rect(ix,iy,iw,ih,'S');
-    let y=iy+ih+16;doc.setFillColor(28,28,28);doc.setDrawColor(224,27,34);doc.rect(ix,y,iw,txtH,'F');doc.setLineWidth(2);doc.line(ix,y,ix,y+txtH);
-    doc.setFont('helvetica','bold');doc.setFontSize(9);doc.setTextColor(224,27,34);doc.text('CORREÇÃO',ix+16,y+20,{charSpace:1.6});
+    let y=iy+ih+16;const bx=36,bw=PW-72;doc.setFillColor(28,28,28);doc.setDrawColor(224,27,34);doc.rect(bx,y,bw,txtH,'F');doc.setLineWidth(2);doc.line(bx,y,bx,y+txtH);
+    doc.setFont('helvetica','bold');doc.setFontSize(9);doc.setTextColor(224,27,34);doc.text('CORREÇÃO',bx+16,y+20,{charSpace:1.6});
     doc.setFont('helvetica','normal');doc.setFontSize(11.5);doc.setTextColor(240,240,240);let yy=y+38;
-    for(let j=0;j<linhas.length;j++){if(j===6){doc.addPage();fundo();yy=60;doc.setFontSize(11.5);doc.setTextColor(240,240,240)}if(j>6&&yy>PH-30){doc.addPage();fundo();yy=60}doc.text(linhas[j],ix+16,yy);yy+=15}}
+    for(let j=0;j<linhas.length;j++){if(j===6){doc.addPage();fundo();yy=60;doc.setFontSize(11.5);doc.setTextColor(240,240,240)}if(j>6&&yy>PH-30){doc.addPage();fundo();yy=60}doc.text(linhas[j],bx+16,yy);yy+=15}}
   const blob=doc.output('blob');const nomeArq='Correcoes Reveillon de Outro Mundo'+(nm?' - '+nm.replace(/[^\p{L}\p{N} ]/gu,'').slice(0,40):'')+'.pdf';
   ultimo=new File([blob],nomeArq,{type:'application/pdf'});return ultimo}
 function baixa(f){const u=URL.createObjectURL(f);const a=document.createElement('a');a.href=u;a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}
